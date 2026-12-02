@@ -4,23 +4,29 @@ var myScore = 0;
 var opponentScore = 0;
 
 var choices = ["rock", "paper", "scissor"];
+var imageFiles = {
+    rock: "Rock.png",
+    paper: "Paper.png",
+    scissor: "Scissor.png"
+};
 
 window.onload = function() {
     for(let i = 0; i < choices.length; i++) {
         let choice = document.createElement("img");
         choice.id = choices[i];
-        choice.src = choices[i] + ".png";
+        choice.src = imageFiles[choices[i]];
         choice.addEventListener("click", selectChoice);
         document.getElementById("options").append(choice);
     }
     document.getElementById("reset").addEventListener("click", resetGame);
 }
+
 function selectChoice() {
     me = this.id;
-    document.getElementById("my-selection").src = me + ".png";
+    document.getElementById("my-selection").src = imageFiles[me];
 
     opponent = choices[Math.floor(Math.random() * choices.length)];
-    document.getElementById("opponent-selection").src = opponent + ".png";
+    document.getElementById("opponent-selection").src = imageFiles[opponent];
 
     if(me === opponent) {
         myScore += 1;
